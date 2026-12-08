@@ -1,0 +1,21 @@
+# TripSplit
+
+> Real-time group trip planner and expense splitter. Vertical: group trip planning and expense splitting for friends on a budget trip, where people join late and leave early.
+
+TripSplit splits each expense only among the people on the trip that day, keeps money in integer paise so shares always add up, and settles everyone in the fewest payments with UPI links. Each stop gets Gemini travel suggestions built from the trip's context. Everyone enters as a guest; no sign-up.
+
+## Try it
+
+- [Home](https://tripsplit-six-gilt.vercel.app/): click "Try the live demo" to get your own copy of a 6-day Rajasthan trip with a guided tour
+- [Plan a trip](https://tripsplit-six-gilt.vercel.app/new)
+- [Join with a code](https://tripsplit-six-gilt.vercel.app/join)
+
+## Source and docs
+
+- [GitHub repository](https://github.com/AdityaOnam/tripsplit): Next.js 16, React 19, Firebase (Firestore + anonymous auth), Gemini
+- [README](https://github.com/AdityaOnam/tripsplit#readme): vertical, approach, assumptions, money logic, security, testing, accessibility
+
+## Notes for agents
+
+- Trip pages (/t/...) are private to trip members and need a guest session created in the browser.
+- POST /api/suggest returns AI suggestions for a stop; it is rate-limited to 8 requests a minute.

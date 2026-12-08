@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens: "Ledger on paper" ---------- */
+:root {
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #f3f5f7;
+  --surface-3: #eceef1;
+  --hairline: #e7eaee;
+  --ink: #00293d;
+  --ink-2: #4d5a6e;
+  --ink-3: #6f7c8f;
+  --ink-4: #b8c1cc;
+  --accent: #f11f4c;
+  --accent-ink: #ffffff;
+  --accent-soft: #fde4ea;
+  --sun: #ffb21e;
+  --sky: #0099e5;
+  --sky-soft: #e0f3fc;
+  --owed: #00a86b;
+  --owed-soft: #e0f6ec;
+  --owe: #e5254a;
+  --owe-soft: #fde6eb;
+  --warning: #b86e00;
+  --warning-soft: #fff1d6;
+  --info: #0099e5;
+  --info-soft: #e0f3fc;
+  --cat-stay: #3b6fb6;
+  --cat-food: #e07a2e;
+  --cat-transport: #2e9c8f;
+  --cat-activities: #c0477a;
+  --cat-shopping: #8a6d1f;
+  --cat-other: #6e6a60;
+  --cat-stay-soft: #e4ecf7;
+  --cat-food-soft: #fbebdd;
+  --cat-transport-soft: #dff2ef;
+  --cat-activities-soft: #f8e3ec;
+  --cat-shopping-soft: #f3ecd8;
+  --cat-other-soft: #eceae4;
+
+  --shadow-float: 0 1px 2px rgba(0, 41, 61, 0.06), 0 6px 20px rgba(0, 41, 61, 0.08);
+  --shadow-sheet: 0 -6px 30px rgba(0, 41, 61, 0.18);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #001b29;
+  --surface: #00293d;
+  --surface-2: #0a3549;
+  --surface-3: #134257;
+  --hairline: #154559;
+  --ink: #ffffff;
+  --ink-2: #c9d4de;
+  --ink-3: #8fa1b2;
+  --ink-4: #5d7387;
+  --accent: #ff3d65;
+  --accent-ink: #ffffff;
+  --accent-soft: #3d1322;
+  --sun: #ffc04d;
+  --sky: #4dbdf5;
+  --sky-soft: #0b3550;
+  --owed: #3ed69b;
+  --owed-soft: #0b3a2c;
+  --owe: #ff6b85;
+  --owe-soft: #3d1322;
+  --warning: #e9a23b;
+  --warning-soft: #33240c;
+  --info: #4dbdf5;
+  --info-soft: #0b3550;
+  --cat-stay: #7fa6e0;
+  --cat-food: #f2a066;
+  --cat-transport: #5fcbbe;
+  --cat-activities: #e68ab0;
+  --cat-shopping: #cdb060;
+  --cat-other: #a6a296;
+  --cat-stay-soft: #1b2738;
+  --cat-food-soft: #352316;
+  --cat-transport-soft: #14302c;
+  --cat-activities-soft: #351a26;
+  --cat-shopping-soft: #2f2914;
+  --cat-other-soft: #26251f;
+  --shadow-float: 0 0 0 1px var(--hairline);
+  --shadow-sheet: 0 0 0 1px var(--hairline);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-hairline: var(--hairline);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-owed: var(--owed);
+  --color-owed-soft: var(--owed-soft);
+  --color-owe: var(--owe);
+  --color-owe-soft: var(--owe-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-montserrat), system-ui, "Noto Sans", sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --shadow-float: var(--shadow-float);
+  --shadow-sheet: var(--shadow-sheet);
+}
+
+@layer base {
+html {
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  letter-spacing: -0.012em;
+}
+:where(h1, h2, h3) {
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* No double-tap-zoom delay on controls; pinch zoom stays available. */
+:where(a, button, input, select, textarea, label, [role="button"]) {
+  touch-action: manipulation;
+}
+/* Bottom sheets: scrolling inside one doesn't scroll the page behind it. */
+[data-vaul-drawer] {
+  overscroll-behavior: contain;
+}
+:where(input, textarea, select) {
+  font-size: 16px;
+}
+}
+/* Headlines: heavy geometric sans, like the travel apps we take cues from */
+.font-display {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+/* Handwritten eyebrow labels ("PLAN · TRACK · RELIVE" style) */
+.eyebrow {
+  font-family: var(--font-hand), cursive;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.press {
+  transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes flash {
+  from {
+    background: var(--accent-soft);
+  }
+  to {
+    background: transparent;
+  }
+}
+.flash {
+  animation: flash 1.2s var(--ease-out);
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Leaflet container should respect theme */
+.leaflet-container {
+  font-family: var(--font-sans);
+  letter-spacing: -0.012em;
+}
+
+/* ---------- Map: photo pins, animated route, traveller ---------- */
+.ts-pin-wrap { background: transparent; border: 0; }
+.ts-pin {
+  position: relative;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 200ms var(--ease-out);
+  animation: pin-in 500ms var(--ease-out) both;
+}
+.ts-pin:hover, .ts-pin-active { transform: scale(1.12); }
+.ts-pin-active { border-color: #f11f4c; box-shadow: 0 0 0 4px rgba(241,31,76,.35), 0 6px 18px rgba(0,0,0,.45); }
+.ts-pin-n {
+  position: absolute; right: -6px; top: -6px;
+  min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: #00293d; color: #fff; border: 2px solid #fff; line-height: 16px !important;
+  font: 700 11px/20px var(--font-sans); text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+.ts-pin-label {
+  position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  white-space: nowrap; color: #00293d; font: 700 11.5px/1 var(--font-sans);
+  background: #fff; padding: 5px 8px; border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+@keyframes pin-in { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+/* Legs draw in one after another, then keep flowing. The current leg glows red. */
+.ts-route { animation: leg-in 700ms var(--ease-out) both, route-flow 1.4s linear infinite; }
+.ts-leg-1 { animation-delay: 0ms, 0ms; }
+.ts-leg-2 { animation-delay: 220ms, 0ms; }
+.ts-leg-3 { animation-delay: 440ms, 0ms; }
+.ts-leg-4 { animation-delay: 660ms, 0ms; }
+.ts-leg-5 { animation-delay: 880ms, 0ms; }
+.ts-leg-6 { animation-delay: 1100ms, 0ms; }
+.ts-leg-7 { animation-delay: 1320ms, 0ms; }
+.ts-leg-8 { animation-delay: 1540ms, 0ms; }
+.ts-leg-9 { animation-delay: 1760ms, 0ms; }
+.ts-route-live { filter: drop-shadow(0 0 6px rgba(255, 61, 101, 0.9)); animation: leg-in 700ms var(--ease-out) both, route-flow 0.8s linear infinite; }
+@keyframes leg-in { from { opacity: 0; stroke-width: 0; } to { opacity: 0.95; } }
+@keyframes route-flow { to { stroke-dashoffset: -34; } }
+.ts-traveller {
+  width: 18px; height: 18px; border-radius: 999px;
+  background: #f11f4c; border: 3px solid #fff;
+  box-shadow: 0 0 0 0 rgba(241, 31, 76, 0.7);
+  animation: ping 1.6s ease-out infinite;
+}
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(241, 31, 76, 0.6); }
+  100% { box-shadow: 0 0 0 16px rgba(241, 31, 76, 0); }
+}
+.leaflet-control-attribution { font-size: 9px !important; background: rgba(0,0,0,.35) !important; color: rgba(255,255,255,.75) !important; }
+.leaflet-control-attribution a { color: rgba(255,255,255,.85) !important; }
+/* Zoom buttons: white pills matching the map's other controls. Phones pinch instead (and the sheet covers that corner). */
+.leaflet-control-zoom.leaflet-bar { border: 0 !important; border-radius: 9999px !important; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.3) !important; margin: 0 0 24px 24px !important; }
+.leaflet-control-zoom a { width: 40px !important; height: 40px !important; line-height: 38px !important; font-size: 20px !important; font-weight: 700; color: #00293d !important; background: #fff !important; border: 0 !important; }
+.leaflet-control-zoom a + a { border-top: 1px solid rgba(0,41,61,.1) !important; }
+.leaflet-control-zoom a:hover { background: #f1f4f6 !important; }
+.leaflet-control-zoom a.leaflet-disabled { color: rgba(0,41,61,.3) !important; }
+@media (max-width: 1023px) { .leaflet-control-zoom { display: none !important; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 600ms var(--ease-out) both; }
+.rise-2 { animation-delay: 80ms; }
+.rise-3 { animation-delay: 160ms; }
+.rise-4 { animation-delay: 240ms; }
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+.kenburns img { animation: kenburns 9s ease-out both; }
+.live-dot { position: relative; display:inline-block; width: 8px; height: 8px; border-radius: 99px; background: #22c55e; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 99px; background: #22c55e; animation: live 1.8s ease-out infinite; }
+@keyframes live { to { transform: scale(2.6); opacity: 0; } }
+
+/* On desktop the sheet is a centred dialog: drop vaul's below-the-sheet extension. */
+@media (min-width: 1024px) {
+  [data-vaul-drawer]::after {
+    display: none !important;
+  }
+}
+/* Text fields show focus with their own blue border; no second outline ring. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}

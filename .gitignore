@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# build output
+/.next/
+/out/
+/build
+/coverage
+
+# env (only the example is committed)
+.env*
+!.env.example
+service-account*.json
+
+# platform
+.vercel
+.firebase/
+
+# generated
+*.tsbuildinfo
+next-env.d.ts
+AGENTS.md
+CLAUDE.md
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*-debug.log
+
+# os
+.DS_Store
+*.pem
